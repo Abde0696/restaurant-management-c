@@ -25,7 +25,7 @@ make
 Ou directement avec le compilateur :
 
 ```bash
-gcc -std=c11 -Wall -Wextra -Iinclude src/*.c -o restaurant
+gcc -std=c11 -Wall -Wextra *.c -o restaurant
 ./restaurant
 ```
 
@@ -34,16 +34,13 @@ Au premier lancement, un menu et 6 tables d'exemple sont créés dans le dossier
 ## Structure du projet (programmation modulaire)
 
 ```
-├── include/          # fichiers d'en-tête (.h) : l'interface de chaque module
-│   ├── utils.h       # saisie sécurisée, texte, fichiers
-│   ├── menu.h        # plats
-│   ├── tables.h      # tables
-│   ├── orders.h      # commandes
-│   ├── app.h         # état global + chargement / sauvegarde
-│   └── ui.h          # écrans et menus
-├── src/              # implémentations (.c)
-│   ├── main.c        # point d'entrée
-│   └── ...
+├── main.c            # point d'entrée
+├── app.c / app.h     # état global + chargement / sauvegarde
+├── menu.c / menu.h   # plats
+├── tables.c / tables.h  # tables
+├── orders.c / orders.h  # commandes
+├── ui.c / ui.h       # écrans et menus
+├── utils.c / utils.h # saisie sécurisée, texte, fichiers
 ├── data/             # fichiers de données (créés automatiquement)
 └── Makefile
 ```
