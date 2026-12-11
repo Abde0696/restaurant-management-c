@@ -1,7 +1,7 @@
 CC      ?= cc
-CFLAGS  = -std=c11 -Wall -Wextra -pedantic -Iinclude -MMD -MP
-SRC     = $(wildcard src/*.c)
-OBJ     = $(SRC:src/%.c=build/%.o)
+CFLAGS  = -std=c11 -Wall -Wextra -pedantic -MMD -MP
+SRC     = $(wildcard *.c)
+OBJ     = $(SRC:%.c=build/%.o)
 TARGET  = restaurant
 
 all: $(TARGET)
@@ -9,7 +9,7 @@ all: $(TARGET)
 $(TARGET): $(OBJ)
 	$(CC) $(CFLAGS) -o $@ $^
 
-build/%.o: src/%.c | build
+build/%.o: %.c | build
 	$(CC) $(CFLAGS) -c $< -o $@
 
 build:
