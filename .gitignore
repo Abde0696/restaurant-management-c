@@ -1,0 +1,4 @@
+restaurant
+*.o
+build/
+data/
